@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>درة التميز الطبية | المنظومة الرقمية الكبرى v2.0</title>
@@ -211,6 +212,68 @@
 .input-group { margin-bottom: 15px; }
 .input-group label { display: block; margin-bottom: 5px; color: var(--accent-blue); font-size: 12px; }
 .input-group input { width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; }
+/* تنسيقات الموبايل الاحترافية لدرة التميز */
+@media (max-width: 768px) {
+    /* 1. الهيدر: تقليص الحجم ليتناسب مع الشاشة */
+    .top-nav { height: 75px !important; padding: 0 15px !important; }
+    .logo-symbol { width: 45px !important; height: 45px !important; font-size: 20px !important; border-radius: 12px !important; }
+    .brand-text h1 { font-size: 18px !important; }
+    .brand-text span { display: none; } /* إخفاء النص الطويل للمساحة */
+    
+    /* 2. البحث: إخفاؤه في الموبايل لعدم الزحام */
+    .search-complex { display: none !important; }
+    
+    /* 3. الهيرو (الواجهة الرئيسية): جعل العناصر فوق بعضها */
+    .hero-premium { 
+        height: auto !important; 
+        min-height: 100vh; 
+        padding: 120px 20px 50px !important; 
+        flex-direction: column !important; 
+        text-align: center !important; 
+    }
+    .hero-title { font-size: 42px !important; line-height: 1.2 !important; margin-bottom: 20px !important; }
+    .hero-desc { font-size: 16px !important; margin-bottom: 30px !important; }
+    .action-cluster { flex-direction: column !important; width: 100%; gap: 15px !important; }
+    .btn-luxury { width: 100% !important; justify-content: center !important; padding: 18px !important; }
+
+    /* 4. العناصر الطائرة: ترتيبها لتكون تحت النص */
+    .floating-ui-box { 
+        position: static !important; 
+        width: 100% !important; 
+        height: auto !important; 
+        margin-top: 40px; 
+        display: flex; 
+        flex-direction: column; 
+        gap: 15px; 
+    }
+    .glass-element { position: static !important; width: 100% !important; transform: none !important; }
+    .el-3 { display: none; } /* إخفاء العنصر الدائري لتبسيط العرض */
+
+    /* 5. الأقسام: تحويلها لشبكة من عمودين أو عمود واحد */
+    .cat-grid { grid-template-columns: repeat(1, 1fr) !important; gap: 20px !important; }
+    .cat-card { height: 300px !important; border-radius: 25px !important; }
+
+    /* 6. الإحصائيات: جعلها في صفين */
+    .stats-container { 
+        display: grid !important; 
+        grid-template-columns: 1fr 1fr !important; 
+        gap: 20px !important; 
+    }
+    .stat-box h2 { font-size: 30px !important; }
+
+    /* 7. لوحة التحكم: جعل الجرافيك فوق الكلام */
+    .ai-dashboard { 
+        grid-template-columns: 1fr !important; 
+        padding: 30px 15px !important; 
+        border-radius: 30px !important; 
+    }
+    .viz-container { order: -1; height: 300px !important; }
+    .dash-text h2 { font-size: 28px !important; }
+
+    /* 8. الفوتر (أسفل الموقع) */
+    .footer-grid { grid-template-columns: 1fr !important; gap: 40px !important; text-align: center !important; }
+    .social-links { justify-content: center !important; }
+}
     </style>
 </head>
 <body>
