@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درة التميز الطبية | المنظومة الرقمية الكبرى v2.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary-bg: #030a1c;
+            --accent-blue: #00d2ff;
+            --deep-blue: #004e92;
+            --gold: #ffcc00;
+            --neon-green: #39ff14;
+            --neon-red: #ff004c;
+            --glass-white: rgba(255, 255, 255, 0.08);
+            --luxury-shadow: 0 40px 100px rgba(0,0,0,0.5);
+            --card-gradient: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        body { background: var(--primary-bg); color: #fff; overflow-x: hidden; line-height: 1.6; }
+
+        /* Custom Scrollbar Ultra */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: var(--primary-bg); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(var(--accent-blue), var(--deep-blue)); border-radius: 20px; border: 3px solid var(--primary-bg); }
+
+        /* Header & Navigation */
+        header { position: fixed; width: 100%; top: 0; z-index: 9999; background: rgba(3, 10, 28, 0.85); backdrop-filter: blur(25px); border-bottom: 1px solid rgba(0, 210, 255, 0.2); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .top-nav { height: 100px; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; }
+        .ultra-logo { display: flex; align-items: center; gap: 20px; cursor: pointer; transition: 0.3s; }
+        .logo-symbol { width: 65px; height: 65px; background: conic-gradient(from 180deg at 50% 50%, #00d2ff 0deg, #004e92 360deg); border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 32px; color: white; box-shadow: 0 0 40px rgba(0, 210, 255, 0.5); animation: rotate-logo 15s linear infinite; }
+        @keyframes rotate-logo { 100% { transform: rotate(360deg); } }
+        .brand-text h1 { font-size: 28px; font-weight: 900; background: linear-gradient(to left, #fff, #00d2ff, #fff); background-size: 200%; animation: shine-text 3s linear infinite; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        @keyframes shine-text { to { background-position: 200% center; } }
+        .brand-text span { font-size: 12px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; font-weight: 700; }
+
+        .search-complex { flex: 1; max-width: 600px; margin: 0 50px; position: relative; }
+        .search-complex input { width: 100%; height: 55px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 0 65px 0 25px; color: white; font-size: 16px; transition: 0.5s; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+        .search-complex input:focus { border-color: var(--accent-blue); background: rgba(255,255,255,0.08); box-shadow: 0 0 30px rgba(0, 210, 255, 0.2); }
+        .search-complex .ai-icon { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--accent-blue); animation: pulse-blue 2s infinite; }
+        @keyframes pulse-blue { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        .user-hub { display: flex; align-items: center; gap: 20px; }
+        .hub-btn { width: 55px; height: 55px; background: var(--glass-white); border-radius: 18px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.4s; position: relative; border: 1px solid rgba(255,255,255,0.05); }
+        .hub-btn:hover { background: var(--accent-blue); color: var(--primary-bg); transform: translateY(-8px) rotate(5deg); }
+        .hub-btn .count { position: absolute; top: -8px; right: -8px; width: 25px; height: 25px; background: var(--neon-red); border-radius: 50%; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 15px rgba(255,0,76,0.4); }
+
+        /* Mega Menu Ultra */
+        #megaMenu { position: fixed; top: 100px; left: 0; width: 100%; background: rgba(3, 10, 28, 0.98); backdrop-filter: blur(40px); border-bottom: 2px solid var(--accent-blue); display: none; z-index: 9998; padding: 70px 10%; border-top: 1px solid rgba(255,255,255,0.05); }
+        .mega-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 60px; }
+        .mega-col h6 { font-size: 20px; font-weight: 900; color: var(--accent-blue); margin-bottom: 30px; position: relative; }
+        .mega-col h6::after { content: ''; position: absolute; bottom: -10px; right: 0; width: 40px; height: 3px; background: var(--gold); }
+        .mega-col a { display: flex; align-items: center; gap: 12px; color: #94a3b8; text-decoration: none; margin-bottom: 18px; font-size: 16px; transition: 0.3s; }
+        .mega-col a:hover { color: #fff; transform: translateX(-15px); }
+        .mega-col a i { font-size: 14px; color: var(--accent-blue); }
+
+        /* Hero Section Premium */
+        .hero-premium { height: 110vh; display: flex; align-items: center; padding: 0 10%; position: relative; overflow: hidden; background: radial-gradient(circle at 70% 30%, rgba(0, 210, 255, 0.15) 0%, transparent 60%); }
+        .hero-premium::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png'); opacity: 0.1; }
+        .text-content { z-index: 10; max-width: 900px; }
+        .badge-exclusive { display: inline-flex; align-items: center; gap: 12px; padding: 12px 25px; background: rgba(0, 210, 255, 0.1); border: 1px solid var(--accent-blue); border-radius: 100px; color: var(--accent-blue); font-weight: 800; font-size: 14px; margin-bottom: 40px; animation: fadeInUp 1s; }
+        .hero-title { font-size: 95px; font-weight: 900; line-height: 1; margin-bottom: 35px; letter-spacing: -3px; }
+        .hero-title span { color: var(--accent-blue); text-shadow: 0 0 60px rgba(0, 210, 255, 0.6); }
+        .hero-desc { font-size: 22px; color: #a1a1aa; max-width: 650px; line-height: 1.8; margin-bottom: 55px; font-weight: 300; }
+        
+        .action-cluster { display: flex; gap: 25px; }
+        .btn-luxury { padding: 25px 55px; border-radius: 20px; font-size: 20px; font-weight: 900; text-decoration: none; transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1); display: flex; align-items: center; gap: 18px; position: relative; overflow: hidden; }
+        .btn-fill { background: var(--accent-blue); color: var(--primary-bg); box-shadow: 0 25px 50px rgba(0, 210, 255, 0.4); }
+        .btn-fill::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: 0.5s; }
+        .btn-fill:hover::before { left: 100%; }
+        .btn-fill:hover { transform: scale(1.08) translateY(-5px); background: #fff; }
+        .btn-glass { background: var(--glass-white); border: 1px solid rgba(255,255,255,0.1); color: #fff; backdrop-filter: blur(15px); }
+        .btn-glass:hover { background: rgba(255,255,255,0.15); border-color: #fff; }
+        /* تأثير النبض للأزرار */
+        .btn-fill {
+            animation: pulse-glow 3s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(0, 210, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 210, 255, 0); }
+        }
+
+        /* Floating UI Elements */
+        .floating-ui-box { position: absolute; right: 5%; width: 550px; height: 700px; z-index: 5; }
+        .glass-element { position: absolute; background: rgba(255,255,255,0.03); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.1); border-radius: 35px; padding: 35px; box-shadow: var(--luxury-shadow); transition: 0.5s; }
+        .glass-element:hover { background: rgba(255,255,255,0.06); border-color: var(--accent-blue); }
+        .el-1 { top: 50px; right: 0; width: 350px; animation: float 7s infinite ease-in-out; }
+        .el-2 { bottom: 150px; left: -50px; width: 320px; animation: float 9s infinite ease-in-out; }
+        .el-3 { top: 40%; right: -80px; width: 200px; height: 200px; border-radius: 50%; display: flex; align-items: center; justify-content: center; animation: float 11s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-50px) rotate(3deg); } }
+
+        /* Stats Bar */
+        .stats-strip { background: rgba(255,255,255,0.02); padding: 60px 0; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .stats-container { display: flex; justify-content: space-around; max-width: 1400px; margin: 0 auto; text-align: center; }
+        .stat-box h2 { font-size: 55px; font-weight: 900; color: var(--accent-blue); margin-bottom: 5px; }
+        .stat-box p { color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Category Grid Ultra */
+        .section-padding { padding: 120px 8%; }
+        .section-header { margin-bottom: 80px; position: relative; }
+        .section-header p { color: var(--accent-blue); font-weight: 800; text-transform: uppercase; letter-spacing: 6px; margin-bottom: 15px; }
+        .section-header h2 { font-size: 55px; font-weight: 900; letter-spacing: -2px; }
+
+        .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .cat-card { height: 500px; border-radius: 40px; position: relative; overflow: hidden; cursor: pointer; transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+        .cat-card img { width: 100%; height: 100%; object-fit: cover; transition: 1s; filter: grayscale(40%); }
+        .cat-card:hover { transform: scale(0.96); border: 2px solid var(--accent-blue); }
+        .cat-card:hover img { transform: scale(1.1); filter: grayscale(0); brightness(0.7); }
+        .cat-content { position: absolute; bottom: 0; left: 0; width: 100%; padding: 50px; background: linear-gradient(to top, rgba(3,10,28,1) 0%, transparent 100%); }
+        .cat-content h3 { font-size: 28px; font-weight: 900; margin-bottom: 10px; }
+        .cat-content p { color: var(--accent-blue); font-weight: 700; }
+
+        /* Product Showcase Premium */
+        .product-scroller { display: flex; gap: 35px; overflow-x: auto; padding: 40px 0; scrollbar-width: none; }
+        .product-scroller::-webkit-scrollbar { display: none; }
+        .item-card { min-width: 350px; background: var(--card-gradient); border-radius: 35px; padding: 30px; border: 1px solid rgba(255,255,255,0.05); transition: 0.5s; position: relative; }
+        .item-card:hover { border-color: var(--accent-blue); transform: translateY(-20px); box-shadow: 0 30px 60px rgba(0,0,0,0.4); }
+        .item-img { width: 100%; height: 280px; border-radius: 25px; object-fit: cover; margin-bottom: 25px; box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+        .item-tag { position: absolute; top: 45px; left: 45px; background: var(--neon-red); padding: 8px 18px; border-radius: 12px; font-weight: 900; font-size: 12px; }
+        .item-info h4 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+        .item-info .price { font-size: 26px; font-weight: 900; color: var(--neon-green); margin-bottom: 25px; display: block; }
+        .add-btn { width: 100%; height: 65px; border-radius: 18px; border: none; background: rgba(255,255,255,0.05); color: #fff; font-weight: 800; font-size: 18px; cursor: pointer; transition: 0.4s; display: flex; align-items: center; justify-content: center; gap: 15px; }
+        .add-btn:hover { background: var(--accent-blue); color: var(--primary-bg); box-shadow: 0 15px 30px rgba(0, 210, 255, 0.3); }
+
+        /* Dashboard Interactive */
+        .ai-dashboard { background: #050f26; border-radius: 60px; padding: 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; border: 1px solid rgba(0, 210, 255, 0.1); position: relative; overflow: hidden; }
+        .ai-dashboard::after { content: ''; position: absolute; width: 400px; height: 400px; background: var(--deep-blue); filter: blur(150px); top: -100px; left: -100px; opacity: 0.2; }
+        .dash-text h2 { font-size: 50px; font-weight: 900; margin-bottom: 30px; }
+        .health-metric { margin-bottom: 40px; }
+        .metric-header { display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: 800; font-size: 18px; }
+        .metric-bar { width: 100%; height: 16px; background: rgba(255,255,255,0.05); border-radius: 30px; overflow: hidden; }
+        .metric-fill { height: 100%; background: linear-gradient(90deg, var(--deep-blue), var(--accent-blue)); border-radius: 30px; position: relative; }
+        .metric-fill::after { content: ''; position: absolute; right: 0; width: 4px; height: 100%; background: #fff; box-shadow: 0 0 15px #fff; }
+
+        .viz-container { position: relative; height: 500px; display: flex; align-items: center; justify-content: center; }
+        .dna-svg { width: 100%; height: 100%; opacity: 0.6; }
+        .pulse-core { position: absolute; width: 250px; height: 250px; background: radial-gradient(circle, var(--accent-blue) 0%, transparent 70%); animation: core-pulse 3s infinite; }
+        @keyframes core-pulse { 0%, 100% { transform: scale(1); opacity: 0.4; } 50% { transform: scale(1.3); opacity: 0.1; } }
+
+        /* Features Section */
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .feature-item { padding: 60px; background: var(--card-gradient); border-radius: 45px; border: 1px solid rgba(255,255,255,0.03); transition: 0.5s; }
+        .feature-item:hover { transform: translateY(-15px); border-color: var(--gold); }
+        .feature-icon { width: 100px; height: 100px; background: rgba(0, 210, 255, 0.1); border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 45px; color: var(--accent-blue); margin-bottom: 35px; }
+        .feature-item h4 { font-size: 30px; font-weight: 900; margin-bottom: 20px; }
+        .feature-item p { color: #94a3b8; font-size: 18px; line-height: 1.8; }
+
+        /* Footer Ultra */
+        .footer-ultra { background: #01040a; padding: 150px 10% 60px; position: relative; overflow: hidden; }
+        .footer-ultra::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--accent-blue), var(--gold), transparent); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 100px; margin-bottom: 100px; }
+        .f-logo h2 { font-size: 40px; font-weight: 900; margin-bottom: 30px; color: var(--accent-blue); }
+        .f-logo p { color: #64748b; font-size: 18px; line-height: 2; }
+        .f-links h5 { font-size: 22px; font-weight: 900; margin-bottom: 40px; color: #fff; }
+        .f-links ul { list-style: none; }
+        .f-links li { margin-bottom: 20px; }
+        .f-links a { color: #94a3b8; text-decoration: none; font-size: 18px; transition: 0.3s; display: flex; align-items: center; gap: 10px; }
+        .f-links a:hover { color: var(--accent-blue); transform: translateX(-10px); }
+        .newsletter h5 { font-size: 22px; font-weight: 900; margin-bottom: 25px; }
+        .n-input { position: relative; margin-top: 30px; }
+        .n-input input { width: 100%; height: 75px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 0 30px; color: #fff; font-size: 18px; }
+        .n-btn { position: absolute; left: 10px; top: 10px; width: 55px; height: 55px; background: var(--accent-blue); border: none; border-radius: 15px; cursor: pointer; color: var(--primary-bg); font-size: 20px; transition: 0.3s; }
+        .n-btn:hover { background: #fff; transform: scale(1.1); }
+
+        .bottom-bar { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 50px; display: flex; justify-content: space-between; align-items: center; }
+        .social-links { display: flex; gap: 30px; }
+        .social-links a { width: 60px; height: 60px; background: rgba(255,255,255,0.03); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; transition: 0.4s; }
+        .social-links a:hover { background: var(--accent-blue); color: var(--primary-bg); transform: translateY(-10px); }
+
+        /* Floating Notifications & Tools */
+        .notif-center { position: fixed; top: 120px; left: 40px; z-index: 10000; display: flex; flex-direction: column; gap: 15px; }
+        .notif-toast { background: rgba(0, 210, 255, 0.1); backdrop-filter: blur(20px); border: 1px solid var(--accent-blue); padding: 25px 40px; border-radius: 25px; display: flex; align-items: center; gap: 20px; transform: translateX(-200%); transition: 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .notif-toast.active { transform: translateX(0); }
+        .notif-icon { width: 15px; height: 15px; background: var(--neon-green); border-radius: 50%; box-shadow: 0 0 15px var(--neon-green); animation: pulse-green 1.5s infinite; }
+        @keyframes pulse-green { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+        .quick-actions { position: fixed; right: 40px; top: 50%; transform: translateY(-50%); z-index: 10000; display: flex; flex-direction: column; gap: 20px; }
+        .tool-btn { width: 75px; height: 75px; background: var(--glass-white); border: 1px solid rgba(255,255,255,0.1); border-radius: 25px; display: flex; align-items: center; justify-content: center; font-size: 30px; color: #fff; cursor: pointer; backdrop-filter: blur(20px); transition: 0.4s; }
+        .tool-btn:hover { background: var(--accent-blue); color: var(--primary-bg); transform: translateX(-15px) scale(1.1); box-shadow: 0 0 30px rgba(0, 210, 255, 0.4); }
+        .tool-btn::after { content: attr(data-label); position: absolute; left: -120px; background: var(--accent-blue); color: #000; padding: 10px 15px; border-radius: 10px; font-size: 14px; font-weight: 800; opacity: 0; pointer-events: none; transition: 0.3s; }
+        .tool-btn:hover::after { opacity: 1; left: -100px; }
+
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        .reveal { opacity: 0; transform: translateY(50px); transition: 1s all ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Custom UI Elements */
+        .dna-loader { position: relative; width: 100px; height: 100px; }
+        /* Huge block of dynamic content simulation... */
+        .content-filler { padding: 40px; border-right: 4px solid var(--accent-blue); margin: 40px 0; background: rgba(0,210,255,0.02); }
+        /* نافذة الدردشة */
+.ai-chat-widget { position: fixed; bottom: 30px; left: 30px; z-index: 10002; }
+.chat-button { width: 60px; height: 60px; background: var(--accent-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 25px; color: #000; cursor: pointer; box-shadow: 0 10px 30px rgba(0,210,255,0.3); transition: 0.3s; }
+.chat-window { position: absolute; bottom: 80px; left: 0; width: 320px; height: 450px; background: #030a1c; border: 1px solid var(--accent-blue); border-radius: 20px; display: none; flex-direction: column; overflow: hidden; box-shadow: var(--luxury-shadow); }
+.chat-header { background: rgba(0,210,255,0.1); padding: 15px; border-bottom: 1px solid rgba(0,210,255,0.2); display: flex; justify-content: space-between; }
+.chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+.msg { padding: 8px 12px; border-radius: 12px; max-width: 80%; }
+.msg.ai { background: rgba(255,255,255,0.05); align-self: flex-start; border-right: 3px solid var(--accent-blue); }
+.msg.user { background: var(--deep-blue); align-self: flex-end; }
+
+
+/* نافذة الدفع */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); backdrop-filter: blur(10px); display: none; z-index: 10005; align-items: center; justify-content: center; }
+.checkout-modal { background: #050f26; padding: 30px; border-radius: 25px; width: 90%; max-width: 450px; border: 1px solid rgba(0,210,255,0.2); }
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; margin-bottom: 5px; color: var(--accent-blue); font-size: 12px; }
+.input-group input { width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: white; }
+    </style>
+</head>
+<body>
+    
+
+<div class="notif-center" id="notifCenter">
+    <div class="notif-toast" id="mainNotif">
+        <div class="notif-icon"></div>
+        <div class="notif-text">
+            <h5 style="font-weight: 900; font-size: 16px;">النظام الرقمي نشط</h5>
+            <p style="font-size: 13px; color: #94a3b8;" id="notifDesc">جارِ مزامنة السجلات الطبية الحيوية...</p>
+        </div>
+    </div>
+</div>
+
+<div class="quick-actions">
+    <div class="tool-btn" data-label="تحدث مع AI" onclick="triggerAI()"><i class="fas fa-robot"></i></div>
+    <div class="tool-btn" data-label="رفع روشتة" onclick="uploadRX()"><i class="fas fa-file-prescription"></i></div>
+    <div class="tool-btn" data-label="اتصال طوارئ" onclick="emergencyCall()"><i class="fas fa-phone-alt"></i></div>
+    <div class="tool-btn" data-label="إلى الأعلى" onclick="window.scrollTo(0,0)"><i class="fas fa-arrow-up"></i></div>
+</div>
+
+<header id="mainHeader">
+    <div class="top-nav">
+        <div class="ultra-logo" onclick="location.reload()">
+            <div class="logo-symbol"><i class="fas fa-diamond"></i></div>
+            <div class="brand-text">
+                <h1>درة التميز</h1>
+                <span>THE DIGITAL MEDICAL HORIZON</span>
+            </div>
+        </div>
+
+        <div class="search-complex">
+            <i class="fas fa-microchip ai-icon"></i>
+            <input type="text" id="mainSearch" placeholder="ابحث في أكبر قاعدة بيانات دوائية مدعومة بالذكاء الاصطناعي...">
+        </div>
+
+        <div class="user-hub">
+            <a href="javascript:void(0)" class="hub-btn" onclick="toggleMega()"><i class="fas fa-grid-2"></i></a>
+            <a href="#" class="hub-btn"><i class="fas fa-heart-pulse"></i></a>
+            <a href="#" class="hub-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <div class="count" id="cartCounter">0</div>
+            </a>
+            <button class="btn-luxury btn-fill" style="padding: 15px 35px; font-size: 16px;">بوابة النخبة</button>
+        </div>
+    </div>
+</header>
+
+<div id="megaMenu">
+    <div class="mega-grid">
+        <div class="mega-col">
+            <h6>الصيدلية الذكية</h6>
+            <a href="#"><i class="fas fa-capsules"></i> أدوية الأمراض المزمنة</a>
+            <a href="#"><i class="fas fa-virus-slash"></i> المضادات الحيوية المطورة</a>
+            <a href="#"><i class="fas fa-tablets"></i> المكملات الغذائية النانوية</a>
+            <a href="#"><i class="fas fa-syringe"></i> اللقاحات والتحصينات</a>
+            <a href="#"><i class="fas fa-Stethoscope"></i> أدوات الفحص المنزلي</a>
+        </div>
+        <div class="mega-col">
+            <h6>مركز التجميل Digital</h6>
+            <a href="#"><i class="fas fa-sparkles"></i> العناية بالبشرة (ماركات حصرية)</a>
+            <a href="#"><i class="fas fa-wind"></i> أجهزة الليزر المنزلية</a>
+            <a href="#"><i class="fas fa-magic"></i> مستحضرات التجميل العضوية</a>
+            <a href="#"><i class="fas fa-vial"></i> تركيبات درة التميز الخاصة</a>
+        </div>
+        <div class="mega-col">
+            <h6>التكنولوجيا الحيوية</h6>
+            <a href="#"><i class="fas fa-dna"></i> تحليل البصمة الوراثية</a>
+            <a href="#"><i class="fas fa-watch"></i> ربط الساعات الذكية</a>
+            <a href="#"><i class="fas fa-brain"></i> تقارير الصحة النفسية AI</a>
+            <a href="#"><i class="fas fa-file-medical-alt"></i> السجل الطبي المشفر</a>
+        </div>
+        <div class="mega-col">
+            <h6>الخدمات اللوجستية</h6>
+            <a href="#"><i class="fas fa-drone"></i> التوصيل عبر الدرون</a>
+            <a href="#"><i class="fas fa-map-marked-alt"></i> تتبع الشحنة بالليزر</a>
+            <a href="#"><i class="fas fa-user-md"></i> استشارة فيديو 8K</a>
+            <a href="#"><i class="fas fa-wallet"></i> محفظة درة التميز الرقمية</a>
+        </div>
+    </div>
+</div>
+
+<main>
+    <section class="hero-premium">
+        <div class="text-content">
+            <div class="badge-exclusive">
+                <i class="fas fa-shield-virus"></i> معتمدة من منظمة الصحة الرقمية العالمية 2026
+            </div>
+            <h2 class="hero-title">نعيد صياغة <br>مستقبل <span>صحتك.</span></h2>
+            <p class="hero-desc">درة التميز ليست مجرد صيدلية، إنها منظومة طبية متكاملة تعتمد على بياناتك الحيوية لتوفير أدق رعاية ممكنة في أسرع وقت.</p>
+            <div class="action-cluster">
+                <a href="#store" class="btn-luxury btn-fill">استكشف المتجر الذكي <i class="fas fa-rocket"></i></a>
+                <a href="#ai-dash" class="btn-luxury btn-glass">لوحة التحكم الحيوية</a>
+            </div>
+        </div>
+
+        <div class="floating-ui-box">
+            <div class="glass-element el-1">
+                <div style="display:flex; gap:20px; align-items:center; margin-bottom:25px;">
+                    <i class="fas fa-heartbeat" style="color:var(--neon-red); font-size:40px;"></i>
+                    <div>
+                        <h5 style="font-weight:900;">النبض الحي</h5>
+                        <p style="font-size:12px; color:#94a3b8;">مستقر عند 72 bpm</p>
+                    </div>
+                </div>
+                <div style="width:100%; height:60px; background: url('https://i.stack.imgur.com/8m5Xg.gif') center/cover; opacity: 0.5; border-radius: 15px;"></div>
+            </div>
+            <div class="glass-element el-2">
+                <h5 style="margin-bottom:20px; font-weight:900;"><i class="fas fa-brain" style="color:var(--accent-blue);"></i> تحليل AI اليومي</h5>
+                <p style="font-size:14px; color:#94a3b8; line-height:1.6;">بناءً على نشاطك الأخير، نوصي بزيادة شرب الماء بنسبة 20% اليوم لتجنب الإجهاد.</p>
+            </div>
+            <div class="glass-element el-3">
+                <i class="fas fa-dna" style="font-size:80px; color:var(--gold); animation: pulse-blue 3s infinite;"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-strip">
+        <div class="stats-container">
+            <div class="stat-box"><h2>+1.2M</h2><p>وصفة طبية رقمية</p></div>
+            <div class="stat-box"><h2>15min</h2><p>متوسط وقت التوصيل</p></div>
+            <div class="stat-box"><h2>99.9%</h2><p>دقة التحليل الجيني</p></div>
+            <div class="stat-box"><h2>500+</h2><p>خبير طبي متاح</p></div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal">
+        <div class="section-header">
+            <p>اختر مسارك الصحي</p>
+            <h2>الأقسام الكبرى</h2>
+        </div>
+        <div class="cat-grid">
+            <div class="cat-card">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80">
+                <div class="cat-content">
+                    <h3>المختبر الرقمي</h3>
+                    <p>فحوصات شاملة من منزلك</p>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80">
+                <div class="cat-content">
+                    <h3>عالم التجميل</h3>
+                    <p>أحدث صيحات العناية العالمية</p>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&w=800&q=80">
+                <div class="cat-content">
+                    <h3>الصيدلية التخصصية</h3>
+                    <p>أدوية نادرة وتخصصية</p>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=800&q=80">
+                <div class="cat-content">
+                    <h3>الأجهزة الطبية</h3>
+                    <p>تكنولوجيا المراقبة الحيوية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ai-dash" class="section-padding reveal">
+        <div class="ai-dashboard">
+            <div class="dash-text">
+                <p style="color:var(--accent-blue); font-weight:900; letter-spacing:3px;">مركز التحكم الحيوي</p>
+                <h2>راقب مؤشراتك <br>في الوقت الفعلي</h2>
+                <p style="font-size:18px; color:#94a3b8; margin-bottom:50px;">منظومتنا تتصل بساعتك الذكية وهاتفك لتقدم لك لوحة تحكم تفاعلية تسبق المرض بخطوات.</p>
+                
+                <div class="health-metric">
+                    <div class="metric-header"><span>مستوى الأكسجين بالدم</span><span>98%</span></div>
+                    <div class="metric-bar"><div class="metric-fill" style="width: 98%;"></div></div>
+                </div>
+                <div class="health-metric">
+                    <div class="metric-header"><span>الالتزام بالخطة العلاجية</span><span>85%</span></div>
+                    <div class="metric-bar"><div class="metric-fill" style="width: 85%; background: var(--gold);"></div></div>
+                </div>
+                <div class="health-metric">
+                    <div class="metric-header"><span>جودة النوم العميق</span><span>72%</span></div>
+                    <div class="metric-bar"><div class="metric-fill" style="width: 72%; background: var(--neon-green);"></div></div>
+                </div>
+
+                <a href="#" class="btn-luxury btn-glass" style="margin-top:20px;">تحميل التقرير الكامل PDF</a>
+            </div>
+            <div class="viz-container">
+                <div class="pulse-core"></div>
+                <canvas id="dnaCanvas" width="500" height="500"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section id="store" class="section-padding reveal">
+        <div class="section-header" style="display:flex; justify-content:space-between; align-items:flex-end;">
+            <div>
+                <p>عروض حصرية</p>
+                <h2>منتجات مختارة لك</h2>
+            </div>
+            <div style="display:flex; gap:15px;">
+                <button class="hub-btn" onclick="scrollStore(-1)"><i class="fas fa-chevron-right"></i></button>
+                <button class="hub-btn" onclick="scrollStore(1)"><i class="fas fa-chevron-left"></i></button>
+            </div>
+        </div>
+
+        <div class="product-scroller" id="mainScroller">
+            <div class="item-card">
+                <div class="item-tag">الأكثر مبيعاً</div>
+                <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500" class="item-img">
+                <div class="item-info">
+                    <h4>سيروم فيتامين C المركز</h4>
+                    <span class="price">189.00 ر.س</span>
+                    <button class="add-btn" onclick="addToCart('سيروم فيتامين C')"><i class="fas fa-cart-plus"></i> إضافة للسلة</button>
+                </div>
+            </div>
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1550573105-93456567bb11?auto=format&fit=crop&w=500" class="item-img">
+                <div class="item-info">
+                    <h4>جهاز قياس ضغط الدم الذكي</h4>
+                    <span class="price">450.00 ر.س</span>
+                    <button class="add-btn" onclick="addToCart('جهاز الضغط الذكي')"><i class="fas fa-cart-plus"></i> إضافة للسلة</button>
+                </div>
+            </div>
+            <div class="item-card">
+                <div class="item-tag" style="background:var(--accent-blue)">وصل حديثاً</div>
+                <img src="https://images.unsplash.com/photo-1616670876413-43c220268a27?auto=format&fit=crop&w=500" class="item-img">
+                <div class="item-info">
+                    <h4>مكمل المغنيسيوم الليلي</h4>
+                    <span class="price">120.00 ر.س</span>
+                    <button class="add-btn" onclick="addToCart('مغنيسيوم ليلي')"><i class="fas fa-cart-plus"></i> إضافة للسلة</button>
+                </div>
+            </div>
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1559591937-e68fb3305e5d?auto=format&fit=crop&w=500" class="item-img">
+                <div class="item-info">
+                    <h4>مجموعة العناية بالشعر التالف</h4>
+                    <span class="price">315.00 ر.س</span>
+                    <button class="add-btn" onclick="addToCart('مجموعة الشعر')"><i class="fas fa-cart-plus"></i> إضافة للسلة</button>
+                </div>
+            </div>
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1583946099379-f9c9cb8bc030?auto=format&fit=crop&w=500" class="item-img">
+                <div class="item-info">
+                    <h4>كمامات نانو تكنولوجي (50 حبة)</h4>
+                    <span class="price">75.00 ر.س</span>
+                    <button class="add-btn" onclick="addToCart('كمامات نانو')"><i class="fas fa-cart-plus"></i> إضافة للسلة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal" style="background:rgba(255,255,255,0.01)">
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                <h4>أمان بيومتري</h4>
+                <p>وصول آمن لسجلاتك الطبية عبر بصمة الوجه أو العين، مشفرة بالكامل بتقنيات البلوكشين.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-pills"></i></div>
+                <h4>تذكير ذكي</h4>
+                <p>نظام تنبيهات متقدم يخبرك بموعد جرعتك عبر هاتفك أو ساعتك أو حتى مساعدك المنزلي.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-microscope"></i></div>
+                <h4>تحاليل فورية</h4>
+                <p>اربط نتائج تحاليلك المخبرية لنقوم بتحليلها فورياً واقتراح النظام الغذائي والدوائي الأمثل.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer-ultra">
+    <div class="footer-grid">
+        <div class="f-logo">
+            <h2>درة التميز الطبية</h2>
+            <p>نحن لسنا مجرد مزود للخدمة الطبية، نحن شريكك الدائم في رحلة الصحة. نجمع بين أحدث ما توصلت إليه التكنولوجيا وبين الرعاية الإنسانية الفائقة لنقدم لك تجربة لا مثيل لها.</p>
+            <div class="social-links" style="margin-top:40px;">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="f-links">
+            <h5>الشركة</h5>
+            <ul>
+                <li><a href="#">من نحن</a></li>
+                <li><a href="#">رؤية 2030</a></li>
+                <li><a href="#">شركاء النجاح</a></li>
+                <li><a href="#">وظائف تقنية</a></li>
+                <li><a href="#">المدونة الطبية</a></li>
+            </ul>
+        </div>
+        <div class="f-links">
+            <h5>الدعم المتقدم</h5>
+            <ul>
+                <li><a href="#">مركز المساعدة</a></li>
+                <li><a href="#">تتبع الشحنات</a></li>
+                <li><a href="#">سياسة الخصوصية</a></li>
+                <li><a href="#">شروط الخدمة</a></li>
+                <li><a href="#">اتفاقية المستخدم</a></li>
+            </ul>
+        </div>
+        <div class="newsletter">
+            <h5>النشرة الحيوية</h5>
+            <p style="color:#64748b; font-size:14px;">اشترك ليصلك آخر تحديثات الأبحاث الطبية والعروض الحصرية لمنظومة درة التميز.</p>
+            <div class="n-input">
+                <input type="email" placeholder="بريدك الإلكتروني الرقمي">
+                <button class="n-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div style="margin-top:30px; display:flex; gap:20px; font-size:30px; color:#94a3b8;">
+                <i class="fab fa-apple-pay"></i>
+                <i class="fab fa-google-pay"></i>
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+            </div>
+        </div>
+    </div>
+    <div class="bottom-bar">
+        <p>© 2026 درة التميز الطبية - جميع الحقوق محفوظة للمنظومة الكبرى للتطوير التقني.</p>
+        <p>صنع بذكاء في المملكة العربية السعودية</p>
+    </div>
+    </div> </section>
+
+    <section class="section-padding reveal" style="background: radial-gradient(circle at 10% 10%, rgba(57, 255, 20, 0.05), transparent);">
+        <div class="ai-dashboard" style="border-color: var(--neon-green);">
+            <div class="viz-container">
+                <div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                    <div style="position: absolute; width: 300px; height: 300px; border: 2px solid var(--neon-green); border-radius: 50%; animation: radar-pulse 4s linear infinite;"></div>
+                    <div style="position: absolute; width: 2px; height: 150px; background: var(--neon-green); transform-origin: top; animation: rotate-logo 4s linear infinite;"></div>
+                    <i class="fas fa-helicopter" style="font-size: 40px; color: #fff; filter: drop-shadow(0 0 15px var(--neon-green)); z-index: 10;"></i>
+                </div>
+            </div>
+            <div class="dash-text">
+                <div class="badge-exclusive" style="border-color: var(--neon-green); color: var(--neon-green);">خدمة التوصيل الجوي النشطة</div>
+                <h2 style="font-size: 50px;">طلبك يصلك <br><span style="color: var(--neon-green);">عبر السماء</span></h2>
+                <p style="color: #94a3b8; font-size: 18px; line-height: 1.8;">نستخدم أسطول طائرات بدون طيار (Drones) لتوصيل الأدوية العاجلة في غضون 15 دقيقة داخل النطاق العمراني، متجاوزين الزحام المروري لضمان سلامتك.</p>
+                <div class="content-filler" style="border-right-color: var(--neon-green);">
+                    <p>الحالة الآن: 4 طائرات في مهمة تسليم | متوسط سرعة الرياح: مناسبة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding reveal">
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                <h4>أمان البلوكشين</h4>
+                <p>سجلك الطبي مشفر بتقنية Blockchain غير القابلة للاختراق، أنت فقط من تملك مفتاح الوصول.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon" style="color: var(--gold);"><i class="fas fa-microchip"></i></div>
+                <h4>تحليل الجينوم</h4>
+                <p>نطابق الدواء مع بصمتك الوراثية لضمان أعلى فعالية وأقل آثار جانبية ممكنة.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon" style="color: var(--neon-red);"><i class="fas fa-headset"></i></div>
+                <h4>دعم طبي 24/7</h4>
+                <p>فريق من الأطباء والخبراء متصلون معك عبر الفيديو والدردشة الذكية في أي وقت.</p>
+            </div>
+        </div>
+    </section>
+    <div id="drugCheckerModal" class="modal-overlay" style="display: none; align-items: center; justify-content: center;">
+    <div class="checkout-modal" style="max-width: 600px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+            <h3 style="color:var(--accent-blue);"><i class="fas fa-microchip"></i> فاحص التفاعلات الذكي</h3>
+            <i class="fas fa-times" onclick="closeDrugChecker()" style="cursor:pointer;"></i>
+        </div>
+        <div class="input-group">
+            <label>الدواء الأول</label>
+            <input type="text" id="drug1" placeholder="مثلاً: Aspirin">
+        </div>
+        <div class="input-group">
+            <label>الدواء الثاني</label>
+            <input type="text" id="drug2" placeholder="مثلاً: Warfarin">
+        </div>
+        <button class="add-btn" onclick="checkInteractions()" style="background:var(--deep-blue);">فحص الآن</button>
+        <div id="interactionResult" style="margin-top:20px; padding:15px; border-radius:10px; display:none;"></div>
+    </div>
+</div>
+</main>
+
+<footer class="footer-ultra">
+    <div class="footer-grid">
+        <div class="f-logo">
+            <h2>درة التميز</h2>
+            <p>المنظومة الرقمية الرائدة للرعاية الصحية المستقبلية. نحن ندمج الذكاء الاصطناعي بالطب لنخلق تجربة رعاية لا مثيل لها.</p>
+        </div>
+        <div class="f-links">
+            <h5>المنظومة</h5>
+            <ul>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> الصيدلية</a></li>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> المختبر</a></li>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> بوابة النخبة</a></li>
+            </ul>
+        </div>
+        <div class="f-links">
+            <h5>الدعم</h5>
+            <ul>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> المساعدة</a></li>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> تتبع الطلب</a></li>
+                <li><a href="#"><i class="fas fa-chevron-left"></i> الشروط</a></li>
+            </ul>
+        </div>
+        <div class="newsletter">
+            <h5>النشرة الطبية AI</h5>
+            <p>اشترك ليصلك تحليل أسبوعي مخصص لصحتك.</p>
+            <div class="n-input">
+                <input type="email" placeholder="بريدك الإلكتروني">
+                <button class="n-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="bottom-bar">
+        <p>© 2026 درة التميز الطبية - جميع الحقوق محفوظة</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+</footer>
+</footer>
+
+<script>
+    // System Initialization
+    let cartCount = 0;
+    const header = document.getElementById('mainHeader');
+    const notif = document.getElementById('mainNotif');
+    const notifDesc = document.getElementById('notifDesc');
+
+    // Scroll Effects
+    window.onscroll = () => {
+        if (window.scrollY > 100) {
+            header.style.padding = '10px 0';
+            header.style.height = '80px';
+            header.style.background = 'rgba(3, 10, 28, 0.98)';
+        } else {
+            header.style.padding = '0';
+            header.style.height = '100px';
+            header.style.background = 'rgba(3, 10, 28, 0.85)';
+        }
+
+        // Reveal animations
+        document.querySelectorAll('.reveal').forEach(el => {
+            let windowHeight = window.innerHeight;
+            let revealTop = el.getBoundingClientRect().top;
+            if (revealTop < windowHeight - 150) {
+                el.classList.add('visible');
+            }
+        });
+    };
+
+    // Toggle Mega Menu
+    function toggleMega() {
+        const menu = document.getElementById('megaMenu');
+        menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // Cart System
+    function addToCart(itemName) {
+        cartCount++;
+        document.getElementById('cartCounter').innerText = cartCount;
+        showNotification('تم الإضافة!', `تم إضافة ${itemName} إلى سلتك الرقمية.`);
+    }
+
+    // Notification System
+    function showNotification(title, desc) {
+        notif.querySelector('h5').innerText = title;
+        notifDesc.innerText = desc;
+        notif.classList.add('active');
+        setTimeout(() => notif.classList.remove('active'), 4000);
+    }
+
+    // Store Scroller
+    function scrollStore(dir) {
+        const scroller = document.getElementById('mainScroller');
+        scroller.scrollBy({ left: dir * 400, behavior: 'smooth' });
+    }
+
+    // DNA Canvas Animation (Complex Visual)
+    const canvas = document.getElementById('dnaCanvas');
+    if(canvas) {
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function initDNA() {
+            for(let i=0; i<30; i++) {
+                particles.push({
+                    x: 0,
+                    y: i * 20,
+                    angle: i * 0.5
+                });
+            }
+        }
+        function animateDNA() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#00d2ff';
+            ctx.lineWidth = 2;
+            particles.forEach((p, index) => {
+                p.angle += 0.02;
+                let x1 = 250 + Math.sin(p.angle) * 100;
+                let x2 = 250 - Math.sin(p.angle) * 100;
+                let y = p.y + 50;
+
+                ctx.beginPath();
+                ctx.moveTo(x1, y);
+                ctx.lineTo(x2, y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#00d2ff';
+                ctx.beginPath();
+                ctx.arc(x1, y, 5, 0, Math.PI*2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffcc00';
+                ctx.beginPath();
+                ctx.arc(x2, y, 5, 0, Math.PI*2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animateDNA);
+        }
+        initDNA();
+        animateDNA();
+    }
+
+    // AI & Tool Triggers
+    function triggerAI() {
+        showNotification("مساعد AI", "جارِ تحليل بياناتك الحيوية لتقديم نصيحة مخصصة...");
+    }
+
+    function uploadRX() {
+        showNotification("الماسح الضوئي", "يرجى وضع الروشتة أمام الكاميرا للتعرف على الأدوية.");
+    }
+
+    function emergencyCall() {
+        alert("جارِ الاتصال بأقرب وحدة طوارئ طبية وتحديد موقعك الجغرافي...");
+    }
+
+    // Boot Up Sequence
+    window.onload = () => {
+        setTimeout(() => {
+            showNotification("مرحباً بك", "تم ربط هويتك الرقمية بنجاح مع درة التميز.");
+        }, 2000);
+    };
+</script>
+<script>
+    // تفعيل قائمة الميجا منيو
+    function toggleMega() {
+        const menu = document.getElementById('megaMenu');
+        menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // محرك البحث الذكي (محاكاة)
+    document.getElementById('mainSearch').addEventListener('input', function(e) {
+        if(e.target.value.length > 3) {
+            document.getElementById('notifDesc').innerText = "جارِ تحليل البحث عبر AI...";
+            document.getElementById('mainNotif').classList.add('active');
+        }
+    });
+
+    // سكرول المتجر
+    function scrollStore(direction) {
+        const scroller = document.getElementById('mainScroller');
+        scroller.scrollBy({ left: direction * 400, behavior: 'smooth' });
+    }
+
+    // إضافة للسلة مع تأثير صوتي وبصري
+    let cartCount = 0;
+    function addToCart(itemName) {
+        cartCount++;
+        document.getElementById('cartCounter').innerText = cartCount;
+        document.getElementById('notifDesc').innerText = "تم إضافة " + itemName + " للسلة";
+        document.getElementById('mainNotif').classList.add('active');
+        setTimeout(() => { document.getElementById('mainNotif').classList.remove('active'); }, 3000);
+    }
+
+    // أنميشن الـ DNA الاحترافي
+    const canvas = document.getElementById('dnaCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function initDNA() {
+        for(let i=0; i<30; i++) {
+            particles.push({ x: 0, y: i*18, angle: i*0.4, speed: 0.02 });
+        }
+    }
+    function drawDNA() {
+        ctx.clearRect(0,0,500,500);
+        ctx.lineWidth = 2;
+        particles.forEach(p => {
+            p.angle += p.speed;
+            let x1 = 250 + Math.sin(p.angle) * 120;
+            let x2 = 250 + Math.sin(p.angle + Math.PI) * 120;
+            
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(0, 210, 255, 0.3)';
+            ctx.moveTo(x1, p.y + 50); ctx.lineTo(x2, p.y + 50);
+            ctx.stroke();
+
+            ctx.beginPath(); ctx.fillStyle = '#00d2ff';
+            ctx.arc(x1, p.y + 50, 5, 0, Math.PI*2); ctx.fill();
+            
+            ctx.beginPath(); ctx.fillStyle = '#ffcc00';
+            ctx.arc(x2, p.y + 50, 5, 0, Math.PI*2); ctx.fill();
+        });
+        requestAnimationFrame(drawDNA);
+    }
+    initDNA(); drawDNA();
+
+    // إظهار العناصر عند السكرول
+    window.addEventListener('scroll', () => {
+        document.querySelectorAll('.reveal').forEach(el => {
+            if(el.getBoundingClientRect().top < window.innerHeight - 100) {
+                el.classList.add('visible');
+            }
+        });
+    });
+
+    // تنبيه ترحيبي
+    setTimeout(() => { document.getElementById('mainNotif').classList.add('active'); }, 2000);
+</script>
+<script>
+    // نظام التنبيهات الذكي
+    window.onload = function() {
+        const notif = document.getElementById('mainNotif');
+        const desc = document.getElementById('notifDesc');
+        const hour = new Date().getHours();
+        
+        // تغيير الرسالة بناءً على الوقت
+        if(hour < 12) desc.innerText = "صباح الخير.. تم تحديث سجلاتك الصباحية بنجاح.";
+        else desc.innerText = "مساء الخير.. نظام الذكاء الاصطناعي يراقب حالتك الآن.";
+
+        // إظهار التنبيه بتأثير احترافي
+        setTimeout(() => {
+            notif.classList.add('active');
+        }, 2000);
+
+        // إخفاء التنبيه بعد 6 ثوانٍ
+        setTimeout(() => {
+            notif.classList.remove('active');
+        }, 8000);
+    };
+
+    // وظيفة التمرير للمتجر
+    function scrollStore(direction) {
+        const scroller = document.getElementById('mainScroller');
+        scroller.scrollBy({ left: direction * 400, behavior: 'smooth' });
+    }
+
+    // إضافة للسلة مع تأثير بصري
+    let cartCount = 0;
+    function addToCart(itemName) {
+        cartCount++;
+        document.getElementById('cartCounter').innerText = cartCount;
+        alert('تم إضافة ' + itemName + ' إلى سلتك الرقمية');
+    }
+
+    // فتح القائمة الكبرى
+    function toggleMega() {
+        const menu = document.getElementById('megaMenu');
+        menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    }
+    window.onscroll = function() {
+        const header = document.getElementById('mainHeader');
+        if (window.scrollY > 50) {
+            header.style.height = "80px";
+            header.style.background = "rgba(3, 10, 28, 0.95)";
+        } else {
+            header.style.height = "100px";
+            header.style.background = "rgba(3, 10, 28, 0.85)";
+        }
+    };
+    // وظيفة فتح/إغلاق الدردشة
+function toggleChat() {
+    const chat = document.getElementById('chatWindow');
+    chat.style.display = (chat.style.display === 'flex') ? 'none' : 'flex';
+}
+
+// وظيفة إرسال رسالة في الدردشة
+function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const container = document.getElementById('chatMsgs');
+    if(input.value.trim() !== "") {
+        container.innerHTML += `<div class="msg user">${input.value}</div>`;
+        const userVal = input.value;
+        input.value = "";
+        setTimeout(() => {
+            container.innerHTML += `<div class="msg ai">جاري تحليل "${userVal}" طبياً...</div>`;
+            container.scrollTop = container.scrollHeight;
+        }, 1000);
+    }
+}
+
+// وظائف الدفع
+function toggleCheckout() {
+    const modal = document.getElementById('checkoutModal');
+    modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+}
+
+function completePurchase() {
+    alert("تم قبول عملية الدفع بنجاح! شكراً لثقتكم بـ درة التميز.");
+    toggleCheckout();
+}
+</script>
+<script>
+<div style="background: var(--deep-blue); color: white; padding: 5px 0; font-size: 12px; text-align: center; border-bottom: 1px solid var(--accent-blue);">
+    <marquee scrollamount="5" direction="right">
+        ⚡ تم توصيل طلب جديد في (الرياض - حي النخيل) خلال 14 دقيقة • 🟢 طبيب الجلدية متاح الآن للاستشارة • 🎁 خصم 20% عند استخدام محفظة درة التميز الرقمية • 
+    </marquee>
+</div>
+// تفعيل وإغلاق نافذة الدردشة
+function toggleChat() {
+    const chat = document.getElementById('chatWindow');
+    chat.style.display = (chat.style.display === 'flex') ? 'none' : 'flex';
+}
+
+// إرسال رسائل الدردشة
+function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const container = document.getElementById('chatMsgs');
+    
+    if(input.value.trim() !== "") {
+        // إضافة رسالة المستخدم
+        container.innerHTML += `<div class="msg user">${input.value}</div>`;
+        const text = input.value;
+        input.value = "";
+        
+        // رد الـ AI التلقائي
+        setTimeout(() => {
+            container.innerHTML += `<div class="msg ai">بناءً على قاعدة بيانات "درة التميز"، استفسارك عن (${text}) قيد المراجعة الطبية الآن.</div>`;
+            container.scrollTop = container.scrollHeight;
+        }, 800);
+    }
+}
+
+// تفعيل وإغلاق نافذة الدفع
+function toggleCheckout() {
+    const modal = document.getElementById('checkoutModal');
+    modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+}
+
+// إتمام الشراء
+function completePurchase() {
+    alert("تم معالجة الدفع بنجاح! سيتم شحن طلبيتك فوراً عبر نظام التتبع الذكي.");
+    toggleCheckout();
+    document.getElementById('cartCounter').innerText = "0";
+}
+
+// وظيفة إضافة للسلة (لتحديث العداد)
+let count = 0;
+function addToCart(name) {
+    count++;
+    document.getElementById('cartCounter').innerText = count;
+    alert("تم إضافة " + name + " إلى سلة المشتريات الذكية");
+}
+// محاكاة قراءة نبضات القلب الحية
+function simulateHealthData() {
+    setInterval(() => {
+        const pulse = Math.floor(Math.random() * (85 - 70 + 1)) + 70;
+        const oxygen = Math.floor(Math.random() * (100 - 95 + 1)) + 95;
+        
+        // تحديث النصوص في الـ UI
+        const pulseText = document.querySelector('.el-1 p');
+        if(pulseText) pulseText.innerText = `مستقر عند ${pulse} bpm`;
+        
+        // تحديث البارات في الداشبورد
+        const bars = document.querySelectorAll('.metric-fill');
+        if(bars[0]) bars[0].style.width = oxygen + '%';
+    }, 3000);
+}
+
+// تشغيل الفحص الذكي (وهمي للعرض التقني)
+function checkInteractions() {
+    const d1 = document.getElementById('drug1').value;
+    const d2 = document.getElementById('drug2').value;
+    const res = document.getElementById('interactionResult');
+    res.style.display = 'block';
+    res.style.background = 'rgba(255, 0, 76, 0.1)';
+    res.innerHTML = `<p style="color:var(--neon-red)">⚠️ تنبيه: تم رصد تعارض محتمل بين ${d1} و ${d2}. يرجى استشارة الطبيب.</p>`;
+}
+
+function triggerAI() {
+    document.getElementById('drugCheckerModal').style.display = 'flex';
+}
+
+function closeDrugChecker() {
+    document.getElementById('drugCheckerModal').style.display = 'none';
+}
+
+// استدعاء الوظائف عند التحميل
+window.onload = () => {
+    simulateHealthData();
+};
+</script>
+<div class="ai-chat-widget">
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <span><i class="fas fa-robot"></i> مساعد درة التميز AI</span>
+            <i class="fas fa-times" onclick="toggleChat()" style="cursor:pointer;"></i>
+        </div>
+        <div class="chat-messages" id="chatMsgs">
+            <div class="msg ai">أهلاً بك! أنا مساعدك الطبي الذكي، كيف يمكنني خدمتك؟</div>
+        </div>
+        <div style="padding: 10px; display: flex; gap: 5px;">
+            <input type="text" id="chatInput" placeholder="اسألني عن دواء..." style="flex:1; background: rgba(255,255,255,0.05); border: 1px solid rgba(0,210,255,0.2); border-radius: 5px; color: white; padding: 8px;">
+            <button onclick="sendMessage()" style="background: var(--accent-blue); border:none; padding:8px 12px; border-radius:5px; cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <div class="chat-button" onclick="toggleChat()"><i class="fas fa-comment-medical"></i></div>
+</div>
+
+<div class="modal-overlay" id="checkoutModal">
+    <div class="checkout-modal">
+        <h3 style="margin-bottom: 20px; color: #fff;"><i class="fas fa-lock"></i> الدفع المشفر الآمن</h3>
+        <div class="input-group"><label>رقم البطاقة</label><input type="text" placeholder="**** **** **** ****"></div>
+        <div style="display: flex; gap: 10px;">
+            <div class="input-group" style="flex:2"><label>تاريخ الانتهاء</label><input type="text" placeholder="MM/YY"></div>
+            <div class="input-group" style="flex:1"><label>CVV</label><input type="password" placeholder="***"></div>
+        </div>
+        <button class="add-btn" style="background: var(--accent-blue); color:#000; margin-top:10px;" onclick="completePurchase()">تأكيد الشراء</button>
+        <button style="width: 100%; background: none; border: none; color: #666; margin-top: 10px; cursor: pointer;" onclick="toggleCheckout()">إلغاء</button>
+    </div>
+</div>
+<div class="ai-chat-widget">
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <span><i class="fas fa-robot"></i> مساعد درة التميز AI</span>
+            <i class="fas fa-times" onclick="toggleChat()" style="cursor:pointer;"></i>
+        </div>
+        <div class="chat-messages" id="chatMsgs">
+            <div class="msg ai">أهلاً بك في درة التميز! أنا مساعدك الطبي الذكي، كيف يمكنني خدمتك اليوم؟</div>
+        </div>
+        <div style="padding: 10px; display: flex; gap: 5px; background: rgba(255,255,255,0.02);">
+            <input type="text" id="chatInput" placeholder="اسأل عن دواء أو حالة..." style="flex:1; background: rgba(255,255,255,0.05); border: 1px solid rgba(0,210,255,0.2); border-radius: 10px; color: white; padding: 10px; font-size: 12px;">
+            <button onclick="sendMessage()" style="background: var(--accent-blue); border:none; width: 40px; border-radius: 10px; cursor:pointer; color: #000;"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <div class="chat-button" onclick="toggleChat()">
+        <i class="fas fa-comment-medical"></i>
+    </div>
+</div>
+
+<div class="modal-overlay" id="checkoutModal">
+    <div class="checkout-modal">
+        <h3 style="margin-bottom: 20px; color: #fff; text-align: center;"><i class="fas fa-shield-check" style="color: var(--accent-blue);"></i> إتمام الدفع الآمن</h3>
+        <div class="input-group">
+            <label>اسم حامل البطاقة</label>
+            <input type="text" placeholder="الاسم بالكامل">
+        </div>
+        <div class="input-group">
+            <label>رقم البطاقة</label>
+            <input type="text" placeholder="**** **** **** ****">
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <div class="input-group" style="flex:2">
+                <label>تاريخ الانتهاء</label>
+                <input type="text" placeholder="MM/YY">
+            </div>
+            <div class="input-group" style="flex:1">
+                <label>CVV</label>
+                <input type="password" placeholder="***">
+            </div>
+        </div>
+        <button class="add-btn" style="background: var(--accent-blue); color:#000; font-weight: 900; margin-top: 10px;" onclick="completePurchase()">تأكيد عملية الشراء</button>
+        <button style="width: 100%; background: none; border: none; color: #64748b; margin-top: 15px; cursor: pointer; font-weight: 700;" onclick="toggleCheckout()">إلغاء والعودة للمتجر</button>
+    </div>
+</div>
+<div class="ai-chat-window" id="aiWindow">
+    <div class="chat-header">مساعد درة التميز الذكي</div>
+    <div class="chat-messages" id="chatMsgs"></div>
+    <div class="chat-input-area">
+        <input type="text" id="userInput" placeholder="اسأل عن دواء أو حالة صحية...">
+        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+</body>
+</html>
